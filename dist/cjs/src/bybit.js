@@ -1042,7 +1042,7 @@ class bybit extends bybit$1["default"] {
                 'adjustForTimeDifference': false,
                 'loadAllOptions': false,
                 'loadExpiredOptions': false,
-                'brokerId': 'CCXT',
+                'brokerId': 'Sz000374',
                 'accountsByType': {
                     'spot': 'SPOT',
                     'margin': 'SPOT',

@@ -1194,8 +1194,8 @@ class testMainClass:
 
     def test_binance(self):
         exchange = self.init_offline_exchange('binance')
-        spot_id = 'x-TKT5PX2F'
-        swap_id = 'x-cvBPrNm9'
+        spot_id = 'x-MXF6HC6R'
+        swap_id = 'x-QrCwfu5A'
         inverse_swap_id = 'x-xcKtGhcu'
         spot_order_request = None
         try:
@@ -1250,7 +1250,7 @@ class testMainClass:
 
     def test_okx(self):
         exchange = self.init_offline_exchange('okx')
-        id = '6b9ad766b55dBCDE'
+        id = '859df4cbcec7BCDE'
         spot_order_request = None
         try:
             exchange.create_order('BTC/USDT', 'limit', 'buy', 1, 20000)

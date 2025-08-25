@@ -1547,8 +1547,8 @@ class testMainClass {
     }
     async testBinance() {
         const exchange = this.initOfflineExchange('binance');
-        const spotId = 'x-TKT5PX2F';
-        const swapId = 'x-cvBPrNm9';
+        const spotId = 'x-MXF6HC6R';
+        const swapId = 'x-QrCwfu5A';
         const inverseSwapId = 'x-xcKtGhcu';
         let spotOrderRequest = undefined;
         try {
@@ -1616,7 +1616,7 @@ class testMainClass {
     }
     async testOkx() {
         const exchange = this.initOfflineExchange('okx');
-        const id = '6b9ad766b55dBCDE';
+        const id = '859df4cbcec7BCDE';
         let spotOrderRequest = undefined;
         try {
             await exchange.createOrder('BTC/USDT', 'limit', 'buy', 1, 20000);

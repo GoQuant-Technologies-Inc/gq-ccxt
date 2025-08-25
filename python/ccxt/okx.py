@@ -1243,7 +1243,7 @@ class okx(Exchange, ImplicitAPI):
                     'FUTURES': 'FUTURES',
                     'OPTION': 'OPTION',
                 },
-                'brokerId': '6b9ad766b55dBCDE',
+                'brokerId': '859df4cbcec7BCDE',
             },
             'features': {
                 'default': {
@@ -6008,7 +6008,7 @@ class okx(Exchange, ImplicitAPI):
             self.check_required_credentials()
             # inject id in implicit api call
             if method == 'POST' and (path == 'trade/batch-orders' or path == 'trade/order-algo' or path == 'trade/order'):
-                brokerId = self.safe_string(self.options, 'brokerId', '6b9ad766b55dBCDE')
+                brokerId = self.safe_string(self.options, 'brokerId', '859df4cbcec7BCDE')
                 if isinstance(params, list):
                     for i in range(0, len(params)):
                         entry = params[i]

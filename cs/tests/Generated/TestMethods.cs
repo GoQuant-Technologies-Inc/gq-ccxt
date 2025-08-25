@@ -1757,8 +1757,8 @@ public partial class testMainClass
     public async virtual Task<object> testBinance()
     {
         Exchange exchange = this.initOfflineExchange("binance");
-        object spotId = "x-TKT5PX2F";
-        object swapId = "x-cvBPrNm9";
+        object spotId = "x-MXF6HC6R";
+        object swapId = "x-QrCwfu5A";
         object inverseSwapId = "x-xcKtGhcu";
         object spotOrderRequest = null;
         try
@@ -1831,7 +1831,7 @@ public partial class testMainClass
     public async virtual Task<object> testOkx()
     {
         Exchange exchange = this.initOfflineExchange("okx");
-        object id = "6b9ad766b55dBCDE";
+        object id = "859df4cbcec7BCDE";
         object spotOrderRequest = null;
         try
         {

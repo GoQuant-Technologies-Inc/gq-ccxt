@@ -1215,7 +1215,7 @@ class okx extends Exchange {
                     'FUTURES' => 'FUTURES',
                     'OPTION' => 'OPTION',
                 ),
-                'brokerId' => '6b9ad766b55dBCDE',
+                'brokerId' => '859df4cbcec7BCDE',
             ),
             'features' => array(
                 'default' => array(
@@ -6293,7 +6293,7 @@ class okx extends Exchange {
             $this->check_required_credentials();
             // inject id in implicit $api call
             if ($method === 'POST' && ($path === 'trade/batch-orders' || $path === 'trade/order-algo' || $path === 'trade/order')) {
-                $brokerId = $this->safe_string($this->options, 'brokerId', '6b9ad766b55dBCDE');
+                $brokerId = $this->safe_string($this->options, 'brokerId', '859df4cbcec7BCDE');
                 if (gettype($params) === 'array' && array_keys($params) === array_keys(array_keys($params))) {
                     for ($i = 0; $i < count($params); $i++) {
                         $entry = $params[$i];

@@ -1907,8 +1907,8 @@ func (this *testMainClass) TestBinance() <-chan interface{} {
 		defer close(ch)
 		defer ReturnPanicError(ch)
 		var exchange ccxt.ICoreExchange = this.InitOfflineExchange("binance")
-		var spotId interface{} = "x-TKT5PX2F"
-		var swapId interface{} = "x-cvBPrNm9"
+		var spotId interface{} = "x-MXF6HC6R"
+		var swapId interface{} = "x-QrCwfu5A"
 		var inverseSwapId interface{} = "x-xcKtGhcu"
 		var spotOrderRequest interface{} = nil
 
@@ -2052,7 +2052,7 @@ func (this *testMainClass) TestOkx() <-chan interface{} {
 		defer close(ch)
 		defer ReturnPanicError(ch)
 		var exchange ccxt.ICoreExchange = this.InitOfflineExchange("okx")
-		var id interface{} = "6b9ad766b55dBCDE"
+		var id interface{} = "859df4cbcec7BCDE"
 		var spotOrderRequest interface{} = nil
 
 		{
