@@ -1914,8 +1914,8 @@ public partial class testMainClass
         object reqHeaders = null;
         object spotId = getValue(getValue(getValue(exchange.options, "partner"), "spot"), "id");
         object spotKey = getValue(getValue(getValue(exchange.options, "partner"), "spot"), "key");
-        assert(isEqual(spotId, "ccxt"), add(add("kucoin - id: ", spotId), " not in options"));
-        assert(isEqual(spotKey, "9e58cc35-5b5e-4133-92ec-166e3f077cb8"), add(add("kucoin - key: ", spotKey), " not in options."));
+        assert(isEqual(spotId, "GoQuant"), add(add("kucoin - id: ", spotId), " not in options"));
+        assert(isEqual(spotKey, "547f82b9-4d87-43c4-a094-8c93272a4beb"), add(add("kucoin - key: ", spotKey), " not in options."));
         try
         {
             await exchange.createOrder("BTC/USDT", "limit", "buy", 1, 20000);
@@ -1937,11 +1937,11 @@ public partial class testMainClass
     {
         Exchange exchange = this.initOfflineExchange("kucoinfutures");
         object reqHeaders = null;
-        object id = "ccxtfutures";
+        object id = "GoQuantfutures";
         object futureId = getValue(getValue(getValue(exchange.options, "partner"), "future"), "id");
         object futureKey = getValue(getValue(getValue(exchange.options, "partner"), "future"), "key");
         assert(isEqual(futureId, id), add(add("kucoinfutures - id: ", futureId), " not in options."));
-        assert(isEqual(futureKey, "1b327198-f30c-4f14-a0ac-918871282f15"), add(add("kucoinfutures - key: ", futureKey), " not in options."));
+        assert(isEqual(futureKey, "c4f35001-7483-4851-bf87-ea65e4c3d9e8"), add(add("kucoinfutures - key: ", futureKey), " not in options."));
         try
         {
             await exchange.createOrder("BTC/USDT:USDT", "limit", "buy", 1, 20000);

@@ -1686,8 +1686,8 @@ class testMainClass {
         let reqHeaders = undefined;
         const spotId = exchange.options['partner']['spot']['id'];
         const spotKey = exchange.options['partner']['spot']['key'];
-        assert(spotId === 'ccxt', 'kucoin - id: ' + spotId + ' not in options');
-        assert(spotKey === '9e58cc35-5b5e-4133-92ec-166e3f077cb8', 'kucoin - key: ' + spotKey + ' not in options.');
+        assert(spotId === 'GoQuant', 'kucoin - id: ' + spotId + ' not in options');
+        assert(spotKey === '547f82b9-4d87-43c4-a094-8c93272a4beb', 'kucoin - key: ' + spotKey + ' not in options.');
         try {
             await exchange.createOrder('BTC/USDT', 'limit', 'buy', 1, 20000);
         }
@@ -1695,7 +1695,7 @@ class testMainClass {
             // we expect an error here, we're only interested in the headers
             reqHeaders = exchange.last_request_headers;
         }
-        const id = 'ccxt';
+        const id = 'GoQuant';
         assert(reqHeaders['KC-API-PARTNER'] === id, 'kucoin - id: ' + id + ' not in headers.');
         if (!isSync()) {
             await close(exchange);
@@ -1705,11 +1705,11 @@ class testMainClass {
     async testKucoinfutures() {
         const exchange = this.initOfflineExchange('kucoinfutures');
         let reqHeaders = undefined;
-        const id = 'ccxtfutures';
+        const id = 'GoQuantfutures';
         const futureId = exchange.options['partner']['future']['id'];
         const futureKey = exchange.options['partner']['future']['key'];
         assert(futureId === id, 'kucoinfutures - id: ' + futureId + ' not in options.');
-        assert(futureKey === '1b327198-f30c-4f14-a0ac-918871282f15', 'kucoinfutures - key: ' + futureKey + ' not in options.');
+        assert(futureKey === 'c4f35001-7483-4851-bf87-ea65e4c3d9e8', 'kucoinfutures - key: ' + futureKey + ' not in options.');
         try {
             await exchange.createOrder('BTC/USDT:USDT', 'limit', 'buy', 1, 20000);
         }

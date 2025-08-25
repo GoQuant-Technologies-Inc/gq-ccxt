@@ -2225,8 +2225,8 @@ func (this *testMainClass) TestKucoin() <-chan interface{} {
 		var reqHeaders interface{} = nil
 		var spotId interface{} = GetValue(GetValue(GetValue(exchange.GetOptions(), "partner"), "spot"), "id")
 		var spotKey interface{} = GetValue(GetValue(GetValue(exchange.GetOptions(), "partner"), "spot"), "key")
-		Assert(IsEqual(spotId, "ccxt"), Add(Add("kucoin - id: ", spotId), " not in options"))
-		Assert(IsEqual(spotKey, "9e58cc35-5b5e-4133-92ec-166e3f077cb8"), Add(Add("kucoin - key: ", spotKey), " not in options."))
+		Assert(IsEqual(spotId, "GoQuant"), Add(Add("kucoin - id: ", spotId), " not in options"))
+		Assert(IsEqual(spotKey, "547f82b9-4d87-43c4-a094-8c93272a4beb"), Add(Add("kucoin - key: ", spotKey), " not in options."))
 
 		{
 			func(this *testMainClass) (ret_ interface{}) {
@@ -2272,11 +2272,11 @@ func (this *testMainClass) TestKucoinfutures() <-chan interface{} {
 		defer ReturnPanicError(ch)
 		var exchange ccxt.ICoreExchange = this.InitOfflineExchange("kucoinfutures")
 		var reqHeaders interface{} = nil
-		var id interface{} = "ccxtfutures"
+		var id interface{} = "GoQuantfutures"
 		var futureId interface{} = GetValue(GetValue(GetValue(exchange.GetOptions(), "partner"), "future"), "id")
 		var futureKey interface{} = GetValue(GetValue(GetValue(exchange.GetOptions(), "partner"), "future"), "key")
 		Assert(IsEqual(futureId, id), Add(Add("kucoinfutures - id: ", futureId), " not in options."))
-		Assert(IsEqual(futureKey, "1b327198-f30c-4f14-a0ac-918871282f15"), Add(Add("kucoinfutures - key: ", futureKey), " not in options."))
+		Assert(IsEqual(futureKey, "c4f35001-7483-4851-bf87-ea65e4c3d9e8"), Add(Add("kucoinfutures - key: ", futureKey), " not in options."))
 
 		{
 			func(this *testMainClass) (ret_ interface{}) {
