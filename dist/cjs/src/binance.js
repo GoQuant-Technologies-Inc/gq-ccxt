@@ -1304,11 +1304,11 @@ class binance extends binance$1["default"] {
                 },
                 'quoteOrderQty': true,
                 'broker': {
-                    'spot': 'x-TKT5PX2F',
-                    'margin': 'x-TKT5PX2F',
-                    'future': 'x-cvBPrNm9',
+                    'spot': 'x-MXF6HC6R',
+                    'margin': 'x-MXF6HC6R',
+                    'future': 'x-QrCwfu5A',
                     'delivery': 'x-xcKtGhcu',
-                    'swap': 'x-cvBPrNm9',
+                    'swap': 'x-QrCwfu5A',
                     'option': 'x-xcKtGhcu',
                     'inverse': 'x-xcKtGhcu',
                 },
@@ -5208,7 +5208,7 @@ class binance extends binance$1["default"] {
         //             "symbol": "BTCUSDT",
         //             "orderId": 16383176297,
         //             "orderListId": -1,
-        //             "clientOrderId": "x-TKT5PX2F22ecb58eb9074fb1be018c",
+        //             "clientOrderId": "x-MXF6HC6R22ecb58eb9074fb1be018c",
         //             "transactTime": 1670891847932,
         //             "price": "13500.00000000",
         //             "origQty": "0.00085000",
@@ -5615,7 +5615,7 @@ class binance extends binance$1["default"] {
         //         "symbol": "BTCUSDT",
         //         "orderId": 16383176297,
         //         "orderListId": -1,
-        //         "clientOrderId": "x-TKT5PX2F22ecb58eb9074fb1be018c",
+        //         "clientOrderId": "x-MXF6HC6R22ecb58eb9074fb1be018c",
         //         "transactTime": 1670891847932,
         //         "price": "13500.00000000",
         //         "origQty": "0.00085000",
@@ -5678,7 +5678,7 @@ class binance extends binance$1["default"] {
         //       "symbol": "BTCUSDT",
         //       "orderId": 5403233939,
         //       "orderListId": -1,
-        //       "clientOrderId": "x-TKT5PX2F5e669e75b6c14f69a2c43e",
+        //       "clientOrderId": "x-MXF6HC6R5e669e75b6c14f69a2c43e",
         //       "transactTime": 1617151923742,
         //       "price": "0.00000000",
         //       "origQty": "0.00050000",
@@ -5853,7 +5853,7 @@ class binance extends binance$1["default"] {
         // createOrder, cancelAllOrders, cancelOrder: portfolio margin spot margin
         //
         //     {
-        //         "clientOrderId": "x-TKT5PX2Fe9ef29d8346440f0b28b86",
+        //         "clientOrderId": "x-MXF6HC6Re9ef29d8346440f0b28b86",
         //         "cummulativeQuoteQty": "0.00000000",
         //         "executedQty": "0.00000000",
         //         "fills": [],
@@ -5874,7 +5874,7 @@ class binance extends binance$1["default"] {
         //     {
         //         "symbol": "BTCUSDT",
         //         "orderId": 24700763749,
-        //         "clientOrderId": "x-TKT5PX2F6f724c2a4af6425f98c7b6",
+        //         "clientOrderId": "x-MXF6HC6R6f724c2a4af6425f98c7b6",
         //         "price": "35000.00000000",
         //         "origQty": "0.00100000",
         //         "executedQty": "0.00000000",
@@ -6471,7 +6471,7 @@ class binance extends binance$1["default"] {
         const clientOrderIdRequest = isPortfolioMarginConditional ? 'newClientStrategyId' : 'newClientOrderId';
         if (clientOrderId === undefined) {
             const broker = this.safeDict(this.options, 'broker', {});
-            const defaultId = (market['contract']) ? 'x-xcKtGhcu' : 'x-TKT5PX2F';
+            const defaultId = (market['contract']) ? 'x-xcKtGhcu' : 'x-MXF6HC6R';
             let idMarketType = 'spot';
             if (market['contract']) {
                 idMarketType = (market['swap'] && market['linear']) ? 'swap' : 'inverse';
@@ -7090,7 +7090,7 @@ class binance extends binance$1["default"] {
         //         {
         //             "symbol": "BTCUSDT",
         //             "orderId": 24684460474,
-        //             "clientOrderId": "x-TKT5PX2Fe9ef29d8346440f0b28b86",
+        //             "clientOrderId": "x-MXF6HC6Re9ef29d8346440f0b28b86",
         //             "price": "35000.00000000",
         //             "origQty": "0.00100000",
         //             "executedQty": "0.00000000",
@@ -7783,7 +7783,7 @@ class binance extends binance$1["default"] {
             //    [
             //        {
             //            "symbol": "ADAUSDT",
-            //            "origClientOrderId": "x-TKT5PX2F662cde7a90114475b86e21",
+            //            "origClientOrderId": "x-MXF6HC6R662cde7a90114475b86e21",
             //            "orderId": 3935107,
             //            "orderListId": -1,
             //            "clientOrderId": "bqM2w1oTlugfRAjnTIFBE8",
@@ -12017,7 +12017,7 @@ class binance extends binance$1["default"] {
                 if (newClientOrderId === undefined) {
                     const isSpotOrMargin = (api.indexOf('sapi') > -1 || api === 'private');
                     const marketType = isSpotOrMargin ? 'spot' : 'future';
-                    const defaultId = (!isSpotOrMargin) ? 'x-xcKtGhcu' : 'x-TKT5PX2F';
+                    const defaultId = (!isSpotOrMargin) ? 'x-xcKtGhcu' : 'x-MXF6HC6R';
                     const broker = this.safeDict(this.options, 'broker', {});
                     const brokerId = this.safeString(broker, marketType, defaultId);
                     params['newClientOrderId'] = brokerId + this.uuid22();

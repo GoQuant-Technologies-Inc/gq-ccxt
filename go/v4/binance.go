@@ -1329,11 +1329,11 @@ func (this *binance) Describe() interface{} {
 			},
 			"quoteOrderQty": true,
 			"broker": map[string]interface{}{
-				"spot":     "x-TKT5PX2F",
-				"margin":   "x-TKT5PX2F",
-				"future":   "x-cvBPrNm9",
+				"spot":     "x-MXF6HC6R",
+				"margin":   "x-MXF6HC6R",
+				"future":   "x-QrCwfu5A",
 				"delivery": "x-xcKtGhcu",
-				"swap":     "x-cvBPrNm9",
+				"swap":     "x-QrCwfu5A",
 				"option":   "x-xcKtGhcu",
 				"inverse":  "x-xcKtGhcu",
 			},
@@ -5412,7 +5412,7 @@ func (this *binance) EditSpotOrder(id interface{}, symbol interface{}, typeVar i
 		//             "symbol": "BTCUSDT",
 		//             "orderId": 16383176297,
 		//             "orderListId": -1,
-		//             "clientOrderId": "x-TKT5PX2F22ecb58eb9074fb1be018c",
+		//             "clientOrderId": "x-MXF6HC6R22ecb58eb9074fb1be018c",
 		//             "transactTime": 1670891847932,
 		//             "price": "13500.00000000",
 		//             "origQty": "0.00085000",
@@ -5886,7 +5886,7 @@ func (this *binance) ParseOrder(order interface{}, optionalArgs ...interface{}) 
 	//         "symbol": "BTCUSDT",
 	//         "orderId": 16383176297,
 	//         "orderListId": -1,
-	//         "clientOrderId": "x-TKT5PX2F22ecb58eb9074fb1be018c",
+	//         "clientOrderId": "x-MXF6HC6R22ecb58eb9074fb1be018c",
 	//         "transactTime": 1670891847932,
 	//         "price": "13500.00000000",
 	//         "origQty": "0.00085000",
@@ -5949,7 +5949,7 @@ func (this *binance) ParseOrder(order interface{}, optionalArgs ...interface{}) 
 	//       "symbol": "BTCUSDT",
 	//       "orderId": 5403233939,
 	//       "orderListId": -1,
-	//       "clientOrderId": "x-TKT5PX2F5e669e75b6c14f69a2c43e",
+	//       "clientOrderId": "x-MXF6HC6R5e669e75b6c14f69a2c43e",
 	//       "transactTime": 1617151923742,
 	//       "price": "0.00000000",
 	//       "origQty": "0.00050000",
@@ -6124,7 +6124,7 @@ func (this *binance) ParseOrder(order interface{}, optionalArgs ...interface{}) 
 	// createOrder, cancelAllOrders, cancelOrder: portfolio margin spot margin
 	//
 	//     {
-	//         "clientOrderId": "x-TKT5PX2Fe9ef29d8346440f0b28b86",
+	//         "clientOrderId": "x-MXF6HC6Re9ef29d8346440f0b28b86",
 	//         "cummulativeQuoteQty": "0.00000000",
 	//         "executedQty": "0.00000000",
 	//         "fills": [],
@@ -6145,7 +6145,7 @@ func (this *binance) ParseOrder(order interface{}, optionalArgs ...interface{}) 
 	//     {
 	//         "symbol": "BTCUSDT",
 	//         "orderId": 24700763749,
-	//         "clientOrderId": "x-TKT5PX2F6f724c2a4af6425f98c7b6",
+	//         "clientOrderId": "x-MXF6HC6R6f724c2a4af6425f98c7b6",
 	//         "price": "35000.00000000",
 	//         "origQty": "0.00100000",
 	//         "executedQty": "0.00000000",
@@ -6794,7 +6794,7 @@ func (this *binance) CreateOrderRequest(symbol interface{}, typeVar interface{},
 	var clientOrderIdRequest interface{} = Ternary(IsTrue(isPortfolioMarginConditional), "newClientStrategyId", "newClientOrderId")
 	if IsTrue(IsEqual(clientOrderId, nil)) {
 		var broker interface{} = this.SafeDict(this.Options, "broker", map[string]interface{}{})
-		var defaultId interface{} = Ternary(IsTrue((GetValue(market, "contract"))), "x-xcKtGhcu", "x-TKT5PX2F")
+		var defaultId interface{} = Ternary(IsTrue((GetValue(market, "contract"))), "x-xcKtGhcu", "x-MXF6HC6R")
 		var idMarketType interface{} = "spot"
 		if IsTrue(GetValue(market, "contract")) {
 			idMarketType = Ternary(IsTrue((IsTrue(GetValue(market, "swap")) && IsTrue(GetValue(market, "linear")))), "swap", "inverse")
@@ -7508,7 +7508,7 @@ func (this *binance) FetchOrders(optionalArgs ...interface{}) <-chan interface{}
 		//         {
 		//             "symbol": "BTCUSDT",
 		//             "orderId": 24684460474,
-		//             "clientOrderId": "x-TKT5PX2Fe9ef29d8346440f0b28b86",
+		//             "clientOrderId": "x-MXF6HC6Re9ef29d8346440f0b28b86",
 		//             "price": "35000.00000000",
 		//             "origQty": "0.00100000",
 		//             "executedQty": "0.00000000",
@@ -13082,7 +13082,7 @@ func (this *binance) Sign(path interface{}, optionalArgs ...interface{}) interfa
 			if IsTrue(IsEqual(newClientOrderId, nil)) {
 				var isSpotOrMargin interface{} = (IsTrue(IsGreaterThan(GetIndexOf(api, "sapi"), OpNeg(1))) || IsTrue(IsEqual(api, "private")))
 				var marketType interface{} = Ternary(IsTrue(isSpotOrMargin), "spot", "future")
-				var defaultId interface{} = Ternary(IsTrue((!IsTrue(isSpotOrMargin))), "x-xcKtGhcu", "x-TKT5PX2F")
+				var defaultId interface{} = Ternary(IsTrue((!IsTrue(isSpotOrMargin))), "x-xcKtGhcu", "x-MXF6HC6R")
 				var broker interface{} = this.SafeDict(this.Options, "broker", map[string]interface{}{})
 				var brokerId interface{} = this.SafeString(broker, marketType, defaultId)
 				AddElementToObject(params, "newClientOrderId", Add(brokerId, this.Uuid22()))

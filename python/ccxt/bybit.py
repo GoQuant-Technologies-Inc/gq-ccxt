@@ -1057,7 +1057,7 @@ class bybit(Exchange, ImplicitAPI):
                 'adjustForTimeDifference': False,  # controls the adjustment logic upon instantiation
                 'loadAllOptions': False,  # load all possible option markets, adds signficant load time
                 'loadExpiredOptions': False,  # loads expired options, to load all possible expired options set loadAllOptions to True
-                'brokerId': 'CCXT',
+                'brokerId': 'Sz000374',
                 'accountsByType': {
                     'spot': 'SPOT',
                     'margin': 'SPOT',

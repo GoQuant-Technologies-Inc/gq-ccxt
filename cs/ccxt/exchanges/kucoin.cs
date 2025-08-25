@@ -666,12 +666,12 @@ public partial class kucoin : Exchange
                 } },
                 { "partner", new Dictionary<string, object>() {
                     { "spot", new Dictionary<string, object>() {
-                        { "id", "ccxt" },
-                        { "key", "9e58cc35-5b5e-4133-92ec-166e3f077cb8" },
+                        { "id", "GoQuant" },
+                        { "key", "547f82b9-4d87-43c4-a094-8c93272a4beb" },
                     } },
                     { "future", new Dictionary<string, object>() {
-                        { "id", "ccxtfutures" },
-                        { "key", "1b327198-f30c-4f14-a0ac-918871282f15" },
+                        { "id", "GoQuantfutures" },
+                        { "key", "c4f35001-7483-4851-bf87-ea65e4c3d9e8" },
                     } },
                 } },
                 { "accountsByType", new Dictionary<string, object>() {
